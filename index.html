@@ -45,8 +45,66 @@
         margin-inline: auto;
       }
     </style>
-  </head>
+  <style>
+      #mext-digital-textbook {
+        margin-block-start: 1rem;
+        padding: clamp(1rem, 3vw, 1.5rem);
+        border: 1px solid #dbe2ea;
+        border-radius: .75rem;
+        background: #fff;
+      }
+      #mext-digital-textbook h2, #mext-digital-textbook h3 {
+        margin-block: 0 .5rem;
+        font-weight: 700;
+      }
+      #mext-digital-textbook ul {
+        list-style: disc;
+        padding-inline-start: 1.5rem;
+        margin-block: .75rem;
+      }
+      #mext-digital-textbook a { text-decoration: underline; }
+</style>
+</head>
   <body>
     <div id="root"></div>
-  </body>
+  <template id="mext-resources-template">
+      <section id="mext-digital-textbook" aria-labelledby="mext-resources-title">
+        <h2 id="mext-resources-title">文部科学省関連資料</h2>
+        <article>
+          <h3>デジタル教科書の今後の方針</h3>
+          <p><time datetime="2026-12-01">2026年12月1日</time> 文部科学大臣決定</p>
+          <ul>
+            <li>2030年度以降、紙とデジタルを組み合わせて1冊を構成する「ハイブリッドな形態」の教科書を、全学年・全教科で基本とする。</li>
+            <li>小学校1〜4年生では、全てがデジタルの教科書は認めない。</li>
+            <li>小学校5年生以上では、英語・音楽・技術など一部の教科に限り、全てがデジタルの教科書を認め得る。</li>
+            <li>ノートなどに手書きする活動を確保し、児童生徒の健康面に配慮する。</li>
+          </ul>
+          <p>新しい教科書は、小学校で2030年度、中学校で2031年度、高等学校で2032年度から段階的に使用を開始する予定です。</p>
+          <ul aria-label="公式資料">
+            <li><a href="https://www.mext.go.jp/b_menu/activity/detail/2026/20261201.html">文部科学省｜指針の決定について</a></li>
+            <li><a href="https://www.mext.go.jp/content/20261201-mxt_kyokasyo01-000045017_1.pdf">指針全文（PDF）</a></li>
+          </ul>
+        </article>
+      </section>
+    </template>
+    <script>
+      const portal = document.getElementById("root");
+      const mextTemplate = document.getElementById("mext-resources-template");
+
+      // The portal replaces the library view when visitors switch sections.
+      const addMextResources = () => {
+        const officialResources = portal.querySelector(".lp-library-news");
+        const libraryHeading = officialResources?.closest(".lp-library")?.querySelector("h1");
+        const resource = portal.querySelector("#mext-digital-textbook");
+        if (libraryHeading?.textContent === "資料室") {
+          if (!resource) officialResources.after(mextTemplate.content.cloneNode(true));
+        } else {
+          resource?.remove();
+        }
+      };
+
+      new MutationObserver(addMextResources).observe(portal, { childList: true, characterData: true, subtree: true });
+      addMextResources();
+    </script>
+</body>
 </html>
