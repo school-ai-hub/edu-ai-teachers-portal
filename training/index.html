@@ -3,203 +3,230 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="生成AIの基礎、安全、出力の点検を学び、無料の生成AIで指示を2回試す教員向け50分研修。">
+<meta name="description" content="Edu AI Teachers Portalの必修学習と、ページ内での生成AI実習を組み合わせた先生向け50分研修。">
 <title>校内研修（50分） | Edu AI Teachers Portal</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/index-D-wr-Fj2.css">
+<link rel="stylesheet" href="../assets/index-DdPdTgU-.css">
 <style>
-:root{color-scheme:light;--ink:#17243a;--muted:#45566b;--blue:#134783;--light:#eaf4ff;--line:#c8d9ea;--bg:#f4f8fc}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif;line-height:1.64;overflow-wrap:anywhere}
-.wrap{width:min(100% - 1.5rem,51rem);margin:auto}header{background:white;border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 .7rem}header a{min-height:44px;display:inline-flex;align-items:center}header strong{padding:.45rem 0}
-a{color:var(--blue);text-underline-offset:.18em}:focus-visible{outline:3px solid #1b6acc;outline-offset:3px}.skip{position:absolute;z-index:1;transform:translateY(-200%);padding:.5rem;background:white}.skip:focus{transform:none}
-h1,h2,h3{line-height:1.3;margin:0 0 .55rem}h1{font-size:clamp(1.45rem,5vw,2.65rem)}h2{font-size:clamp(1.25rem,4vw,1.85rem)}h3{font-size:1.03rem}p{margin:.4rem 0 .65rem}main{padding:1rem 0 2rem}
-.eyebrow,.step-tag{margin:0 0 .4rem;font-size:.86rem;letter-spacing:.05em;font-weight:800;color:var(--blue)}.lead{color:var(--muted);margin:.2rem 0 .75rem}
-nav ol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.25rem;list-style:none;padding:0;margin:.35rem 0 .7rem}
-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:49px;border:1px solid var(--line);background:white;text-decoration:none;font-size:.77rem;font-weight:750;line-height:1.2}
-nav a span{font-size:1.03rem;margin-bottom:.15rem}nav a[aria-current=step]{background:var(--blue);border-color:var(--blue);color:white}progress{accent-color:var(--blue);height:.45rem;width:100%;display:block}
-.stage,aside{border:1px solid var(--line);background:white;padding:clamp(.78rem,3vw,1.45rem);margin:.85rem 0}
-[hidden]{display:none!important}.summary-box,.source-box{background:var(--light);border-left:4px solid var(--blue);padding:.6rem .7rem;margin:.65rem 0}
-.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;list-style:none;margin:.65rem 0;padding:0}
-.flow li{border:1px solid var(--line);background:var(--light);padding:.5rem .2rem;text-align:center;font-size:.87rem;line-height:1.4}
-.flow strong{display:block;margin-bottom:.1rem;color:var(--blue);font-size:.93rem}.notes{font-size:.89rem;color:var(--muted)}details{border-top:1px solid var(--line);margin-top:.7rem;padding:.25rem 0}
-summary{font-weight:750;color:var(--blue);cursor:pointer;padding:.55rem 0;min-height:44px}pre{white-space:pre-wrap;font:inherit;background:var(--light);border:1px solid var(--line);padding:.65rem;margin:.6rem 0}
-fieldset{margin:.75rem 0;border:1px solid var(--line);padding:.4rem .55rem .55rem}legend{font-weight:800;padding-inline:.18rem;max-width:100%}
-.choice{display:flex;align-items:center;gap:.55rem;min-height:44px;padding:.35rem .4rem;margin:.25rem 0;background:#f7faff;border:1px solid var(--line)}
-.choice input{flex:none;accent-color:var(--blue);width:1.15em;height:1.15em}.feedback{font-weight:700;margin:.45rem .15rem .05rem}.feedback:empty{display:none}
-.feedback[data-correct=true]{color:#136045}.feedback[data-correct=false]{color:#7d361f}
-.buttons,.pager{display:flex;flex-wrap:wrap;gap:.45rem .6rem;align-items:center;margin:.65rem 0}
-button,.button{font:inherit;font-weight:750;display:inline-flex;justify-content:center;align-items:center;min-height:46px;border:1px solid var(--blue);color:var(--blue);padding:.4rem .65rem;background:white;text-align:center;text-decoration:none;cursor:pointer}
-.primary{background:var(--blue);color:white}.pager{justify-content:space-between;border-top:1px solid var(--line);padding-top:.65rem}.pager .next{margin-left:auto}
-.copy-status{font-weight:700;color:var(--blue);font-size:.9rem;margin:.1rem 0 .55rem}.copy-status:empty{display:none}
-footer{margin-top:.9rem;font-size:.86rem;color:var(--muted)}footer details{margin:.3rem 0}
-@media(max-width:400px){.buttons>*{flex:1 1 100%}}
-@media print{header,nav,progress,.pager,.buttons,.skip{display:none!important}.stage[hidden]{display:block!important}.wrap{width:100%}.stage{break-inside:avoid}}
+.training-main{padding-top:1.2rem!important}
+.training-intro,.training-guide{max-width:870px;margin:0 auto}
+.training-intro h1{font-size:clamp(1.4rem,4.6vw,2.2rem);margin:.35rem 0}
+.training-guide{margin-top:.7rem}
+.training-guide summary{cursor:pointer;min-height:44px;padding:.5rem 0;font-weight:700}
+.training-guide p{margin:.3rem 0 .75rem}
+.training-main .lp-panel{margin:1rem auto}
+.training-main [hidden]{display:none!important}
+.training-main .lp-slide{min-height:0;overflow-wrap:anywhere}
+.training-main .lp-slide h3{font-size:clamp(1.15rem,4vw,1.55rem);line-height:1.5;margin:.2rem 0 .7rem}
+.training-main .lp-actions{margin-block:1rem .1rem}
+.training-main progress{min-width:0}
+.training-main .lp-answers button{overflow-wrap:anywhere}
+.training-main .work-title{margin:.6rem 0}
+.training-main .work-note{margin:.6rem 0}
+.training-main .training-time{margin:0;white-space:normal}
+.training-main .preview{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.training-main .example-head{display:block;margin-bottom:.25rem}
+.training-mark{max-width:100%;height:auto;flex:none}
+.training-answer-title{margin:.1rem 0 .35rem}
+.training-inline{margin-bottom:.7rem}
+.training-main :focus-visible{outline:3px solid #2766c7;outline-offset:3px}
+@media(max-width:530px){.training-header.lp-header{padding:9px 14px;gap:8px;flex-wrap:wrap}.training-header .lp-brand{font-size:.86rem}.training-header .lp-btn{min-height:44px;padding:5px 11px;font-size:.85rem}.training-mark{width:30px}.training-main .lp-panel{padding:16px}.training-main .lp-slide{padding:16px;margin:14px 0}.training-main .lp-slide>p:last-child{font-size:1rem;line-height:1.75}.training-main .lp-answers button{min-height:48px;padding:10px 13px}.training-main .lp-btn{min-height:46px;padding:9px 14px}.training-main .lp-actions{gap:8px}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">本文へ移動</a>
-<header><div class="wrap"><strong>Edu AI Teachers Portal</strong><a href="../#library">資料室に戻る</a></div></header>
-<main id="main" class="wrap">
-<p class="eyebrow">先生向け・50分・スマホ／タブレット対応</p>
-<h1>生成AIを知って、使ってみる</h1>
-<p class="lead">一緒に確認しながら進めます。ゴールは、AIに指示を出し、答えを確かめて、必要なら直せること。</p>
-<details>
-<summary>進行役の先生へ：始める前に</summary>
-<ul>
-<li>参加者にこのページを共有し、同じ番号を投影します。問題は各自で選んでから、理由を全体で確認します。</li>
-<li>事前に研修と同じ端末・校内Wi-Fiで、許可済みのAIに架空の短文を送れるか確認します。個人の登録や有料契約は求めません。</li>
-<li>切り替えの目安：開始から <strong>0分①／7分②／15分③／23分④／37分⑤／45分⑥</strong>。④で接続できない人は、2分迷ったら進行役の実演かサンプルに切り替えます。</li>
-</ul>
-</details>
-<nav aria-label="研修のステップ"><ol>
-<li><a href="#basics"><span>1</span>基本</a></li><li><a href="#safety"><span>2</span>安全</a></li><li><a href="#check"><span>3</span>確認</a></li>
-<li><a href="#try"><span>4</span>実習</a></li><li><a href="#revise"><span>5</span>修正</a></li><li><a href="#finish"><span>6</span>まとめ</a></li>
-</ol></nav>
-<progress id="progress" max="6" value="1" aria-label="現在のステップ"></progress>
-<noscript><p>JavaScriptが使えない場合、確認クイズとコピーボタンは使えません。本文は①から順に読めます。指示文は長押ししてコピーしてください。</p><style>.copy-button{display:none}</style></noscript>
-
-<section class="stage" id="basics" aria-labelledby="heading-basics">
-<p class="step-tag">1 / 6｜0〜7分（7分）｜必修学習「生成AIを知ろう」</p>
-<h2 id="heading-basics" tabindex="-1">AIは下書き、人が判断</h2>
-<ol class="flow" aria-label="生成AIを使う基本の流れ"><li><strong>① 人が頼む</strong>目的を伝える</li><li><strong>② AIが作る</strong>案や下書き</li><li><strong>③ 人が選ぶ</strong>確かめて使う</li></ol>
-<p class="summary-box">生成AIは、指示に応じて文・画像などを作る道具です。<strong>自然な文章でも、事実とは限りません。</strong> 例文の案や言い換えから試すと、先生が判断しやすくなります。</p>
-<div data-quiz="basics"></div>
-<p class="notes">一緒に確認：授業準備や校務で「下書きだけ任せたいこと」を一つ思い浮かべましょう。</p>
-</section>
-
-<section class="stage" id="safety" aria-labelledby="heading-safety">
-<p class="step-tag">2 / 6｜7〜15分（8分）｜必修学習「安全に使おう」</p>
-<h2 id="heading-safety" tabindex="-1">送る前に、3つ確認</h2>
-<ol class="flow" aria-label="入力前に確認する3項目"><li><strong>① 利用先</strong>学校が認めたAI？</li><li><strong>② 情報</strong>個人・非公開情報はない？</li><li><strong>③ 資料</strong>入力してよいもの？</li></ol>
-<p class="summary-box">今から使うのは<strong>架空の題材だけ</strong>。氏名・成績・顔写真・相談記録・校内の非公開資料は入力しません。名前を消しても、他の情報から誰か分かることがあります。</p>
-<div data-quiz="safety"></div>
-<p class="notes">資料を丸ごと貼る前に、権利と利用条件を確認。児童生徒が使う場合は、学校の方針・発達段階・年齢条件・必要な同意も確認します。</p>
-</section>
-
-<section class="stage" id="check" aria-labelledby="heading-check">
-<p class="step-tag">3 / 6｜15〜23分（8分）｜必修学習「正しく活用しよう」</p>
-<h2 id="heading-check" tabindex="-1">読みやすさと、正しさは別</h2>
-<ol class="flow" aria-label="出力を確認する順序"><li><strong>① 事実</strong>元の資料と一致？</li><li><strong>② 条件</strong>指定した形・長さ？</li><li><strong>③ 読み手</strong>相手に伝わる？</li></ol>
-<p class="summary-box">AIは、不足した条件を推測して文章を足すことがあります。<strong>元の資料にない事実は採用しない</strong>。配布前の判断は先生がします。</p>
-<div data-quiz="check"></div>
-<p class="notes">進行役はここで、①基本 ②安全 ③確認のポイントを各1つ、全員で確認します。</p>
-</section>
-
-<section class="stage" id="try" aria-labelledby="heading-try">
-<p class="step-tag">4 / 6｜23〜37分（14分）｜AIに送る1回目</p>
-<h2 id="heading-try" tabindex="-1">コピーして、AIに貼る</h2>
-<ol class="flow" aria-label="AIで実際に試す順序"><li><strong>① コピー</strong>下の指示文</li><li><strong>② 貼って送る</strong>AIの入力欄</li><li><strong>③ 戻る</strong>このタブで確認</li></ol>
-<p class="source-box"><strong>架空の条件はこの3つだけ。</strong><br>対象：中学1年生／期間：次の月曜〜金曜、朝10分間／持ち物：読みたい本1冊</p>
-<pre id="first-prompt">中学1年生向けに、架空の読書週間のお知らせを作ってください。
-次の月曜から金曜まで、朝の10分間に実施します。持ち物は、自分が読みたい本1冊です。
-見出しを1つと短い本文3文で書き、書いていない日時・場所・持ち物は足さないでください。</pre>
-<div class="buttons">
-<button class="primary copy-button" type="button" data-copy="first-prompt">① 指示文をコピー</button>
-<a class="button" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">② ChatGPTを開く ↗</a>
+<div class="learning-portal lp-interior">
+<a class="lp-skip" href="#learning-main">本文へ移動</a>
+<header class="lp-header training-header">
+<a class="lp-brand" href="../"><img class="training-mark" src="../portal-door-mark.svg?v=20261102" alt="" width="48" height="48"><span><b>Edu AI Teachers Portal</b></span></a>
+<a class="lp-btn" href="../#library">資料室に戻る</a>
+</header>
+<main class="lp-main training-main" id="learning-main" tabindex="-1">
+<div class="training-intro">
+<p class="lp-eyebrow">LEARN / THINK / CREATE</p>
+<h1>校内研修（50分）</h1>
+<p>必修学習と同じ教材で学び、実習では全員で同じ例をもとに、指示文と回答を見直します。外部のAIやアカウントは使いません。</p>
 </div>
-<p class="copy-status" data-copy-status="first-prompt" role="status"></p>
-<p><strong>AIの新しいチャットに貼り付け、自分で送信</strong>。出力を読んだらブラウザのタブ一覧からこの研修へ戻ります。研修ページから自動で送信されることはありません。</p>
-<details><summary>ChatGPTが使えないとき</summary>
-<p>Web版ChatGPTを第一候補にしています。アプリ不要で無料で試せますが、環境によってログインを求められます。<a href="https://help.openai.com/ja-jp/articles/9125172-the-chatgpt-home-page" target="_blank" rel="noopener noreferrer">OpenAIの利用案内 ↗</a></p>
-<p>学校の許可があれば、同じ指示を <a href="https://copilot.com/" target="_blank" rel="noopener noreferrer">Microsoft Copilotの無料Web版 ↗</a> や学校指定のAIで試せます。どれも開けなければ、登録せずに進行役の実演を見るか、下のサンプルで進みます。</p>
-<p class="source-box"><strong>点検用の出力例（意図的に誤り入り）</strong><br>中学1年生のみなさん、次の月曜から金曜まで、朝の10分間に本を読みます。会場は図書室です。読みたい本と読書記録カードを持ってきてください。</p>
+<details class="training-guide">
+<summary>進行役の先生へ</summary>
+<p>このページを投影し、各自のスマホ・タブレットでも同じ画面を開きます。必修クイズは自分で答えてから、出てきた解説を全体で確認します。</p>
+<p><strong>切り替えの目安：</strong>0分「生成AIを知ろう」→ 7分「安全に使おう」→ 15分「正しく活用しよう」→ 23分「指示文を作る」→ 35分「回答例を確かめて直す」→ 45分「振り返り」。</p>
+<p>実習は事前に用意した回答例で全員が進めます。その場でAIに接続したり、受講者の指示文を送信したりする必要はありません。</p>
 </details>
-</section>
-
-<section class="stage" id="revise" aria-labelledby="heading-revise">
-<p class="step-tag">5 / 6｜37〜45分（8分）｜AIに送る2回目</p>
-<h2 id="heading-revise" tabindex="-1">点検して、もう一度頼む</h2>
-<ol class="flow" aria-label="出力を直す順序"><li><strong>① 比べる</strong>元の3条件と照合</li><li><strong>② 頼む</strong>残す・直すを指定</li><li><strong>③ 読み直す</strong>人が最終確認</li></ol>
-<div data-quiz="revise"></div>
-<p>1回目の出力が正しくても、<strong>同じ会話</strong>に次の追加指示を送ります。事実を守ったまま、読みやすく直せるか比べましょう。</p>
-<pre id="second-prompt">前の案を見直してください。元の条件（中学1年生・次の月曜から金曜の朝10分・読みたい本1冊）だけを残し、根拠のない場所や持ち物は削除してください。見出しと短い箇条書き3行にしてください。</pre>
-<div class="buttons"><button class="primary copy-button" type="button" data-copy="second-prompt">追加指示をコピー</button></div>
-<p class="copy-status" data-copy-status="second-prompt" role="status"></p>
-<p>先ほどのAIタブに切り替え、同じ会話に貼り付けて送信します。新しく開き直さず、前の文章と並べて確認します。</p>
-<details><summary>改善例を見る</summary><div class="source-box"><strong>朝の読書週間</strong><ul><li>対象：中学1年生</li><li>期間：次の月曜〜金曜の朝10分間</li><li>持ち物：読みたい本1冊</li></ul></div><p>実際に配布するなら、予定表で確認した日付を先生が入れます。ここでは日付を作りません。</p></details>
-</section>
-
-<section class="stage" id="finish" aria-labelledby="heading-finish">
-<p class="step-tag">6 / 6｜45〜50分（5分）｜振り返り</p>
-<h2 id="heading-finish" tabindex="-1">次に試す仕事を一つ選ぶ</h2>
-<div data-quiz="finish"></div>
-<p class="summary-box"><strong>持ち帰る一言：</strong>「AIに［下書き］を頼み、自分で［根拠］を確認する」。例：授業の導入案を頼み、学習のめあてに合うか確かめる。</p>
-<p class="notes">AIに送れなかった人は、サンプルで直し方を確かめて終了。次回、許可されたAIで④・⑤だけを試しましょう。</p>
-</section>
-
-<div class="pager" aria-label="ステップ移動" id="pager" hidden>
-<button type="button" id="prev" class="control">← 前へ</button>
-<button type="button" id="next" class="primary next control">次へ →</button>
-</div>
-<footer>
-<details><summary>参照資料と進み具合</summary>
-<p><a href="../#required" target="_blank" rel="noopener">ポータルの必修学習（別タブ）</a>／<a href="https://www.mext.go.jp/a_menu/other/mext_02412.html">文部科学省：学校の生成AIガイドライン</a></p>
-<p>研修ページから回答やメモは送信・保存しません。現在のステップはこのページのURLに含まれます。AIへの入力は、そのサービスの規約・学校のルールに従ってください。</p>
-</details>
-<p><a href="../#library">資料室に戻る</a></p>
-</footer>
+<noscript><p class="lp-notice">この研修ではページ内の進行とクイズにJavaScriptを使います。有効にして開き直してください。</p></noscript>
+<section id="training-stage" class="lp-panel lp-study" aria-labelledby="stage-title"></section>
 </main>
+<footer class="lp-footer"><b>Edu AI Teachers Portal</b><p>入力した指示文・回答は外部に送信せず、保存もしません。</p></footer>
+</div>
+<script id="training-data" type="application/json">{"required":[{"title":"生成AIを知ろう","desc":"できることと、苦手なことを知る","slides":[["生成AIは「下書きのパートナー」","文章・画像などを生成する道具。アイデア、要約、言い換えが得意です。人間と同じ理解や判断をしているとは限りません。"],["本当のように見える答えも、確認が必要","歴史のクイズを頼むと、存在しない人物や本を答えることもあります。AIが事実と違う内容を本当のように答えることを「ハルシネーション」といいます。"],["覚えること：自然な答えでも、正しいとは限らない","新しい情報・数字・引用は、発信元の公式資料や元の本で確かめましょう。自分で正しいか確かめられる仕事から使い始めます。"]],"questions":[{"q":"AIが教材用に示した文献。実在を確認できません。どうする？","options":["参考文献としてそのまま使う","元の資料や公式資料で、本当にあるか・内容が合っているか確認する","文献名だけ短くする","別のAIが同意すれば採用する"],"answer":1,"why":"複数のAIが同じ答えでも、正しい証拠にはなりません。元の資料を確認し、確認できない情報は使わない判断が必要です。"},{"q":"生成AIは、いつでも最新の正しい情報を回答する。","options":["○","×"],"answer":1,"why":"AIの種類や検索機能によって、答えられる情報は違います。検索機能があっても、間違えることがあります。"},{"q":"初めての利用に適した仕事は？","options":["成績の最終決定","健康相談への確定診断","架空の条件で授業導入のアイデアを出す","出典未確認の制度説明を配布"],"answer":2,"why":"検証できる下書きから始めましょう。評価や健康など重要な判断をAIに委ねません。"}]},{"title":"安全に使おう","desc":"入力する前に、情報とルールを確認","slides":[["入力前に、立ち止まる","名前・成績・健康の情報、外に出せない情報を、学校で認められていないAIに入力しないでください。名前を消しても、ほかの情報の組合せで誰か分かることがあります。練習には架空の情報を使います。"],["学校のルールと利用条件を先に確認","学校・教育委員会の決まりと、AIの利用条件を確認します。入力した内容が保存されたり、AIの学習に使われたりするかも確認。子どもが使う場合は、使える年齢や保護者の同意なども確かめます。"],["入れる資料も、AIの答えも、著作権に注意","本や教材を丸ごとAIに入れたり、ほかの作品に似た文章や画像を公開したりする前に、著作権を確認します。授業で使う場合と、誰でも見られる場所に公開する場合では条件が違います。迷ったら担当者に相談しましょう。"]],"questions":[{"q":"氏名を消した相談記録なら、学校で使ってよいか確認していないAIに入力してよい？","options":["○","×"],"answer":1,"why":"学級・家庭事情などから個人が分かる場合があります。名前を消すだけで安全とは限りません。所属組織のルールと利用環境を確認します。"},{"q":"児童生徒にAIサービスを使わせる前に最も適切なのは？","options":["先生の個人アカウントを共有","有名なサービスなら即利用","学校の方針・年齢条件・必要な同意・データの扱いを確認","友達が使っていれば利用"],"answer":2,"why":"教員の利用と児童生徒の利用は別に判断します。規約や保護者同意に加え、発達段階や学習目的も確認します。"},{"q":"AIが作った教材を学校の公開サイトに載せるときは？","options":["AI製なら権利確認は不要","授業用なら公開も無条件で可能","著作権や個人情報、既存作品との類似などを確認","作者名を消せば問題ない"],"answer":2,"why":"AIが作った文章や画像にも権利侵害のリスクがあります。授業目的の例外が誰でも見られる場所での公開にも、そのまま使えるとは限りません。"}]},{"title":"正しく活用しよう","desc":"確かめ、改善し、最後は人が判断","slides":[["AIの答えには偏りもある","性別・文化・背景への決めつけが入り得ます。複数の視点と、学習者への配慮を人が点検しましょう。最終判断と責任は利用する人が担います。"],["「役割・目的・条件」でお願いする","例：役割は「中学校の英語の先生」、目的は「授業の始め方を考える」、条件は「中1・5分・準備物なし・3案を表で」。答えが合わなければ、追加のお願いで直せます。正しいかの確認は必要です。"],["学びを深める使い方にする","生徒が先に自分の考えを書き、AIを使う場合はヒントや別の視点を得る場面を決めましょう。内容が正しいか、どこからの情報か、偏りや難しすぎる所はないかを確かめます。必要に応じて、AIをどう使ったかも説明します。"]],"questions":[{"q":"AIの職業紹介に「この仕事は男性向き」とあります。どうする？","options":["AIの判断を採用","偏りを点検して表現と内容を修正する","語尾だけ丁寧にする","そのまま教材化する"],"answer":1,"why":"AIの答えにも、特定の立場に偏った考えが入ることがあります。決めつけや差別につながらないか確かめます。"},{"q":"「問題を作って」よりも改善が期待できる指示は？","options":["いい感じにして","絶対に間違えないで","学年・目標・問題数・形式を指定する","同じ言葉を繰り返す"],"answer":2,"why":"具体的な条件と形式で目的に近づきます。それでも解答の正確性や難易度は教師が確認します。"},{"q":"AIが作った小テストの最終的な扱いは？","options":["AIが責任を持つので無確認で使用","教員が正答・目標・公平性を確認し修正して使用","生徒に誤りを見つけさせるだけ","AIに再確認させれば教員確認不要"],"answer":1,"why":"先生が正しいかを確かめ、最後に使うかどうかを決めて責任を持ちます。生徒の学びにつながるかを含めて判断しましょう。"}]}],"practice":{"title":"お知らせ文をつくる","role":"あなたは、保護者に伝わりやすい学校のお知らせを作る先生です。","purpose":"架空の学校で開く授業参観のお知らせの下書きを作ってください。","conditions":"・日時は［日時］、場所は［場所］、学校名は［学校名］とする\n・目的、日時、場所、持ち物、お願いを入れる\n・丁寧で短い文にする\n・不明な情報は勝手に補わず、［確認する内容］と示す","check":"日時や場所など、確認して埋める所は分かりますか。必要な情報がそろっていますか。","improve":"大切な情報がすぐ見つかるように、見出しと箇条書きで整理してください。"}}</script>
 <script>
 (() => {
- const quizzes = {
-  basics: [
-   ["AIに最初に頼む仕事として適切なのは？",["通知表の評価を決める","架空の授業導入案を3つ出す","確認せず保護者に連絡する"],1,"下書きなら、先生が目的に合うかを見て選べます。"],
-   ["AIの文が自然で読みやすいとき、事実も正しい？",["正しいとは限らない","自然なら正しい"],0,"AIはもっともらしく誤った内容を出すことがあります。"]
-  ],
-  safety: [
-   ["架空の相談文で練習するとき、使ってよい題材は？",["名前だけ消した本物の面談記録","架空の人物と場面だけで作った相談例","実際の写真と相談内容"],1,"練習に本物の個人情報は必要ありません。"],
-   ["便利そうなAIを見つけた。校務で使う前にどうする？",["無料なら校務資料を入れる","名前を消せば使う","学校での利用可否と、入力してよい資料かを確かめる"],2,"無料かどうかと、学校で使ってよいかは別です。"]
-  ],
-  check: [
-   ["AIから参考文献の名前が出た。授業で使う前に？",["AIが挙げたのでそのまま載せる","元の資料を開き、実在と内容を確認する","別のAIの答えが同じなら載せる"],1,"AI同士が一致しても根拠にはなりません。元の資料で確認します。"]
-  ],
-  revise: [
-   ["AIが「会場は図書室」と書き足した。どうする？",["ありそうなので残す","根拠がないので削り、元の条件ともう一度照合する","分かりやすいのでそのまま配る"],1,"文章の自然さより、根拠があることを優先します。"]
-  ],
-  finish: [
-   ["読み手に長すぎる出力を直す指示は？",["もっといい感じに","事実は変えず、中1向けの短い箇条書き3行に","内容を全部作り直して"],1,"残す事実と、変えたい形を分けて伝えます。"],
-   ["AIが条件どおりに直した後、配布を決めるのは？",["AI","最初に見た児童生徒","教員"],2,"AIは下書き。使うかどうかの最終判断は教員が行います。"]
-  ]
+ const {required, practice}=JSON.parse(document.getElementById('training-data').textContent);
+ const timing=['0〜7分','7〜15分','15〜23分'];
+ const reviewMap=[[1,2,0],[0,1,2],[0,1,2]];
+ const screens=required.flatMap((item,theme)=>[
+  ...item.slides.map((slide,index)=>({id:'theme-'+(theme+1)+'-slide-'+(index+1),type:'slide',item,index,theme,slide})),
+  ...item.questions.map((q,index)=>({id:'theme-'+(theme+1)+'-question-'+(index+1),type:'question',item,index,theme,q}))
+ ]);
+ screens.push({id:'try',type:'prompt'},{id:'example',type:'example'},{id:'revise',type:'revise'},{id:'finish',type:'finish'});
+ const aliases={basics:0,safety:6,check:12,try:18,revise:20,finish:21};
+ const stage=document.getElementById('training-stage');
+ const keys=['role','purpose','conditions'];
+ const values=Object.fromEntries(keys.map(k=>[k,practice[k]]));
+ const solved=new Set();
+ let index=0;
+ const create=(tag,cls,text)=>{
+  const node=document.createElement(tag);
+  if(cls)node.className=cls;
+  if(text!==undefined)node.textContent=text;
+  return node;
  };
- const create=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
- Object.entries(quizzes).forEach(([id,items])=>{
-  const target=document.querySelector('[data-quiz="'+id+'"]');
-  items.forEach(([question,answers,correct,explanation],i)=>{
-   const field=create('fieldset'), legend=create('legend','','確認 '+(i+1)+'｜'+question), feedback=create('p','feedback');
-   feedback.setAttribute('role','status');field.append(legend);
-   answers.forEach((answer,j)=>{const control=create('input');control.type='radio';control.name=id+'-'+i;control.value=String(j);
-    const label=create('label','choice');label.append(control,create('span','',answer));field.append(label);
-    control.addEventListener('change',()=>{const ok=j===correct;feedback.dataset.correct=String(ok);feedback.textContent=ok?'正解。'+explanation:'もう一度選んでみましょう。上の図と照らし合わせてください。';});
+ const put=(parent,tag,cls,text)=>{const node=create(tag,cls,text);parent.append(node);return node;};
+ const button=(parent,label,primary,action)=>{
+  const b=put(parent,'button','lp-btn'+(primary?' primary':''),label);
+  b.type='button';b.addEventListener('click',action);return b;
+ };
+ const nav=(parent,nextLabel,enabled=true)=>{
+  const actions=put(parent,'div','lp-actions');
+  if(index>0)button(actions,'← 戻る',false,()=>go(index-1));
+  if(index<screens.length-1){
+   const next=button(actions,nextLabel||'次へ →',true,()=>go(index+1));
+   next.hidden=!enabled;return next;
+  }
+ };
+ const heading=(label,title)=>{
+  put(stage,'p','lp-eyebrow',label);
+  const h=put(stage,'h2','work-title',title);h.id='stage-title';h.tabIndex=-1;
+  return h;
+ };
+ const progress=(label,now,max)=>{
+  const box=put(stage,'div','lp-study-progress',label);
+  const p=put(box,'progress');p.max=max;p.value=now;p.setAttribute('aria-label',label);
+ };
+ const copy=(getText,status)=>async()=>{
+  try{await navigator.clipboard.writeText(getText());status.textContent='コピーしました。';}
+  catch(_){status.textContent='コピーできなかった場合は、文章を長押しして選び、コピーしてください。';}
+ };
+ const box=(title,text)=>{
+  const panel=put(stage,'div','lp-slide');
+  put(panel,'h3','example-head',title);
+  put(panel,'p','',text);
+  return panel;
+ };
+ const promptText=()=> '【役割】\n'+values.role.trim()+'\n\n【目的】\n'+values.purpose.trim()+'\n\n【条件】\n'+values.conditions.trim();
+ function render(focus){
+  const hash=location.hash.slice(1);
+  const match=screens.findIndex(s=>s.id===hash);
+  if(match>=0)index=match;else if(Object.hasOwn(aliases,hash))index=aliases[hash];else index=0;
+  const s=screens[index];
+  stage.replaceChildren();
+  stage.className='lp-panel '+(index<18?'lp-study':'lp-workshop');
+  let title;
+  if(s.type==='slide'||s.type==='question'){
+   const quiz=s.type==='question';
+   title=heading('テーマ 0'+(s.theme+1)+' / '+(quiz?'クイズで確認':'1分で学ぶ')+'｜'+timing[s.theme],s.item.title);
+   progress((quiz?'確認問題 ':'スライド ')+(s.index+1)+' / 3',(quiz?3:0)+s.index+1,6);
+   if(!quiz){
+    const card=put(stage,'div','lp-slide');
+    put(card,'p','lp-eyebrow','KEY POINT');
+    put(card,'h3','',s.slide[0]);put(card,'p','',s.slide[1]);
+    nav(stage,s.index===2?'クイズへ →':'次へ →');
+   }else{
+    put(stage,'h3','lp-question',s.q.q);
+    const answers=put(stage,'div','lp-answers');
+    const feedback=put(stage,'div','lp-feedback');
+    feedback.hidden=true;feedback.setAttribute('role','status');
+    const next=nav(stage,s.index<2?'次の問題へ →':s.theme===2?'実習へ →':'次のテーマへ →',solved.has(s.id));
+    const all=s.q.options.map((label,j)=>{
+     const b=put(answers,'button','',String.fromCharCode(65+j)+'　'+label);b.type='button';
+     b.onclick=()=>choose(j);
+     return b;
+    });
+    function choose(j){
+     const correct=j===s.q.answer;
+     all.forEach((b,k)=>{b.disabled=true;b.classList.toggle('selected',j===k);});
+     feedback.replaceChildren();feedback.className='lp-feedback '+(correct?'right':'wrong');feedback.hidden=false;
+     put(feedback,'h4','training-answer-title',correct?'正解です。':'解説を確認して、もう一度。');
+     const a=put(feedback,'p');put(a,'b','','正解：'+s.q.options[s.q.answer]);
+     put(feedback,'p','',s.q.why);
+     if(correct){solved.add(s.id);next.hidden=false;}
+     else {
+      next.hidden=true;
+      put(feedback,'p','lp-review','復習：'+s.item.slides[reviewMap[s.theme][s.index]][1]);
+      button(feedback,'この問題に再挑戦',false,()=>{all.forEach(b=>{b.disabled=false;b.classList.remove('selected');});feedback.hidden=true;all[0].focus();});
+     }
+    }
+    if(solved.has(s.id))choose(s.q.answer);
+   }
+  }else if(s.type==='prompt'){
+   title=heading('実習 01 / 3｜23〜35分',practice.title);
+   put(stage,'p','', '「誰として・何を・どんな条件で」の3つで、AIへのお願いをつくろう！');
+   put(stage,'p','lp-notice','練習には架空の情報を使いましょう。実在する人の名前・成績・健康や家庭の情報、外に出せない学校の情報は入力しないでください。');
+   const fields=put(stage,'div','lp-prompt-fields'), identity=[
+    ['① 役割','誰として考えてほしい？','例：分かりやすい教材を作る先生'],
+    ['② 目的','何をしてほしい？','つくりたいものや、達成したいことを書きます。'],
+    ['③ 条件','どんな内容・形にしてほしい？','学年、時間、分量、気を付けること、表や箇条書きなどの形を伝えます。']
+   ];
+   const inputs=identity.map(([label,question,help],j)=>{
+    const part=put(fields,'label');
+    const top=put(part,'span','lp-field-heading');put(top,'b','',label);top.append('　'+question);
+    put(part,'small','',help);
+    const input=put(part,'textarea');input.maxLength=[1000,2000,4000][j];input.value=values[keys[j]];
+    return input;
    });
-   field.append(feedback);target.append(field);
-  });
- });
- const steps=[...document.querySelectorAll('.stage')], ids=steps.map(s=>s.id);
- const nav=[...document.querySelectorAll('nav a')], progress=document.querySelector('#progress');
- const prev=document.querySelector('#prev'), next=document.querySelector('#next'), pager=document.querySelector('#pager');
- let index=0; pager.hidden=false;
- function render({focus=false}={}) {
-  const found=ids.indexOf(location.hash.slice(1));index=found<0?0:found;
-  steps.forEach((s,i)=>{s.hidden=i!==index;});
-  nav.forEach((a,i)=>{if(i===index)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current');});
-  progress.value=index+1;
-  progress.setAttribute('aria-valuetext',(index+1)+' / '+steps.length);
-  prev.hidden=index===0;
-  next.hidden=index===steps.length-1;
-  if(!prev.hidden) prev.textContent='← '+nav[index-1].lastChild.textContent+'へ';
-  if(!next.hidden) next.textContent=nav[index+1].lastChild.textContent+'へ →';
-  if(focus) steps[index].querySelector('h2').focus();
+   put(stage,'h3','','完成したお願いの文章');
+   const preview=put(stage,'pre','preview');preview.setAttribute('aria-label','完成したお願いの文章');
+   const action=put(stage,'div','lp-actions'),status=put(stage,'p','lp-copy-status');status.setAttribute('role','status');
+   const copyButton=button(action,'お願いの文章をコピー',true,copy(promptText,status));
+   button(action,'例文に戻す',false,()=>{inputs.forEach((input,j)=>{input.value=practice[keys[j]];values[keys[j]]=input.value;});update();inputs[0].focus();});
+   function update(){preview.textContent=promptText();copyButton.disabled=!keys.every(k=>values[k].trim());status.textContent='';}
+   inputs.forEach((input,j)=>input.addEventListener('input',()=>{values[keys[j]]=input.value;update();}));
+   update();
+   put(stage,'p','work-note','コピーは任意です。AIには貼り付けず、「回答例を見る」で全員同じ例に進みます。書き換えた指示文ではなく、最初の例文に対する回答例が出ます。');
+   nav(stage,'回答例を見る →');
+  }else if(s.type==='example'){
+   title=heading('実習 02 / 3｜35〜40分','回答例を確かめる');
+   put(stage,'p','lp-notice','最初の例文に対する、研修用に用意した回答です。わざと元の条件にない情報を含めています。');
+   put(stage,'h3','','元の条件');
+   put(stage,'pre','preview',practice.conditions);
+   const b=box('回答例：授業参観のお知らせ','保護者の皆さまへ。日頃より本校の教育活動にご理解いただき、ありがとうございます。授業参観を［日時］に［場所］で実施します。お子さまの学習の様子をご覧ください。上履きと筆記用具をお持ちください。お知らせ：［学校名］');
+   b.id='sample-response';
+   put(stage,'p','work-note',practice.check);
+   const detail=put(stage,'details');put(detail,'summary','lp-text-btn','点検の答えを見る');
+   put(detail,'p','','上履きと筆記用具は、例文の条件にありません。「持ち物は［確認する内容］」に直します。「お願い」も具体的に決まっていないため、確認欄にして勝手に決めないようにします。');
+   nav(stage,'修正した例を見る →');
+  }else if(s.type==='revise'){
+   title=heading('実習 03 / 3｜40〜45分','追加の指示で直す');
+   put(stage,'p','','元の例文に対し、修正したいところをはっきり伝えます。');
+   const follow=practice.improve+' 未確認の持ち物やお願いは決めず、［確認する内容］と示してください。';
+   put(stage,'pre','preview',follow);
+   const actions=put(stage,'div','lp-actions'),status=put(stage,'p','lp-copy-status');status.setAttribute('role','status');
+   button(actions,'追加の指示をコピー',false,copy(()=>follow,status));
+   const b=put(stage,'div','lp-slide');
+   put(b,'h3','','修正後の回答例：［学校名］授業参観のお知らせ');
+   const list=put(b,'ul');
+   for(const line of ['目的：お子さまの学習の様子をご覧いただくこと','日時：［日時］','場所：［場所］','持ち物：［確認する内容］','お願い：［確認する内容］'])put(list,'li','',line);
+   put(stage,'p','lp-notice','回答が見やすくなっても、日時・場所・持ち物などは学校で確認してから、先生が記入・配布します。');
+   nav(stage,'振り返りへ →');
+  }else{
+   title=heading('振り返り｜45〜50分','明日試す仕事を一つ決める');
+   const p=put(stage,'p','','役割・目的・条件を一つずつ言えるか、誰が最後の確認をするかを確かめます。');
+   box('いっしょに確認','① AIに任せたい下書きは？　② 最後に先生が確かめるのは？');
+   put(stage,'p','lp-notice','研修で扱ったのは回答例です。ご自身でAIを使うときは、学校が認めたサービスとアカウントを使い、架空の情報から試してください。');
+   nav(stage);
+  }
+  if(focus)title.focus();
  }
- function go(i){if(ids[i]) {if(location.hash==='#'+ids[i])render({focus:true});else location.hash=ids[i];}}
- nav.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();go(i);}));
- prev.addEventListener('click',()=>go(index-1)); next.addEventListener('click',()=>go(index+1));
- window.addEventListener('hashchange',()=>render({focus:true}));
- if(!ids.includes(location.hash.slice(1))) history.replaceState(null,'','#'+ids[0]);
- render();
- document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
-  const src=document.getElementById(b.dataset.copy), status=document.querySelector('[data-copy-status="'+src.id+'"]');
-  try{await navigator.clipboard.writeText(src.textContent);status.textContent='コピーしました。AIの入力欄に貼り付けてください。';}
-  catch(_){status.textContent='コピーできないときは、上の指示文を長押しして選び、「コピー」を押してください。';}
- }));
+ function go(i){
+  if(!screens[i])return;
+  const id=screens[i].id;
+  if(location.hash==='#'+id)render(true);else location.hash=id;
+ }
+ document.querySelector('.lp-skip').addEventListener('click',e=>{e.preventDefault();document.getElementById('learning-main').focus();});
+ window.addEventListener('hashchange',()=>render(true));
+ const initial=location.hash.slice(1);
+ if(!screens.some(s=>s.id===initial)&&!Object.hasOwn(aliases,initial))history.replaceState(null,'','#'+screens[0].id);
+ render(false);
 })();
 </script>
 </body>
