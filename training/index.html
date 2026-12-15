@@ -47,6 +47,12 @@
 .training-main [id]{scroll-margin-top:14px}
 .training-mark{max-width:100%;height:auto;flex:none}
 @media(max-width:600px){.training-route ol{grid-template-columns:minmax(0,1fr)}.training-main.lp-main{padding-inline:12px}.training-header.lp-header{padding:9px 14px;gap:8px;flex-wrap:wrap}.training-header .lp-brand{font-size:.86rem}.training-header .lp-btn{min-width:0;min-height:44px;padding:5px 11px;font-size:.85rem}.training-mark{width:28px}.training-main .lp-actions .lp-btn{min-height:44px}}
+.training-main .training-callout{margin:14px 0;padding:12px 14px;border-left:4px solid #2563c2;background:#f1f6fd}
+.training-main .training-callout.training-caution{border-color:#89621b;background:#fff7e7}
+.training-main .training-callout h3{font-size:1rem;margin:0 0 .25rem}
+.training-main .training-callout p{margin:0}
+.training-main .training-faq .lp-slide{margin:12px 0}
+.training-main .training-goal{padding:10px 0;font-size:1rem}
 </style>
 </head>
 <body>
@@ -61,14 +67,16 @@
 <p class="lp-eyebrow">LEARN / THINK / CREATE</p>
 <h1>校内研修（50分）</h1>
 <p>このページを上から順に読み進めます。各テーマの説明を読んだら、各自で問題に答え、表示された解説を一緒に読みます。後半は同じお知らせ文の例で、指示の出し方と回答の直し方を練習します。AIのアカウントは不要です。</p>
+<p class="training-goal"><strong>0〜3分｜今日のゴール</strong><br>授業参観のお知らせを題材に、AIに下書きを頼む方法と、配る前に先生が確認することを学びます。</p>
 <nav class="training-route" aria-labelledby="route-title">
 <h2 id="route-title">50分の流れ</h2>
-<ol><li><a href="#basics"><span>0〜7分</span>生成AIを知ろう</a></li>
-<li><a href="#safety"><span>7〜15分</span>安全に使おう</a></li>
-<li><a href="#check"><span>15〜23分</span>正しく活用しよう</a></li>
-<li><a href="#try"><span>23〜35分</span>指示文をつくる</a></li>
+<ol><li><a href="#basics"><span>3〜12分</span>生成AIを知ろう</a></li>
+<li><a href="#safety"><span>12〜21分</span>安全に使おう</a></li>
+<li><a href="#check"><span>21〜30分</span>正しく活用しよう</a></li>
+<li><a href="#try"><span>30〜35分</span>指示文をつくる</a></li>
 <li><a href="#example"><span>35〜45分</span>回答を確かめて直す</a></li>
-<li><a href="#finish"><span>45〜50分</span>今日のまとめ</a></li></ol>
+<li><a href="#finish"><span>45〜47分</span>今日のまとめ</a></li><li><a href="#faq"><span>47〜50分</span>よくある質問</a></li></ol>
+<p>各時間は、説明・例・解説を一緒に読むときの目安です。</p>
 </nav>
 </div>
 <noscript><p class="lp-notice">この研修ではページ内の実習とクイズにJavaScriptを使います。有効にして開き直してください。</p></noscript>
@@ -80,7 +88,7 @@
 <script>
 (() => {
  const {required, practice}=JSON.parse(document.getElementById('training-data').textContent);
- const timing=['0〜7分','7〜15分','15〜23分'];
+ const timing=['3〜12分','12〜21分','21〜30分'];
  const reviewMap=[[1,2,0],[0,1,2],[0,1,2]];
  const root=document.getElementById('training-content');
  const keys=['role','purpose','conditions'];
@@ -112,12 +120,23 @@
   put(panel,'p','',text);
   return panel;
  };
+ const callout=(stage,title,body,caution=false)=>{
+  const note=put(stage,'aside','training-callout'+(caution?' training-caution':''));
+  put(note,'h3','',title);put(note,'p','',body);
+ };
+ const scenes=[
+  ['下書きを頼んでみる','「授業参観のお知らせを書いて」と頼むと、あいさつや見出しの案を出せます。でも、開始時刻や持ち物は学校で決めることです。AIが時刻を書いても、それが学校の予定だとは限りません。'],
+  ['同じ相談でも、入力する情報を変える','「2年○組の特定の生徒が、先週〇〇した」と入れる代わりに、「架空の中学生を想定して、保護者への伝え方の例を出して」と頼みます。知りたいのが伝え方なら、実際の名前も出来事も入力する必要はありません。'],
+  ['それらしい回答を見たら、どこを確かめる？','回答に「受付は13時から」「上履きが必要です」と書かれていても、文章の自然さで正しいとは判断できません。受付時刻は当日の実施要項、持ち物は学校からの正式な案内を見ます。まだ決まっていなければ、空欄や確認欄にします。']
+ ];
  const promptText=()=> '【役割】\n'+values.role.trim()+'\n\n【目的】\n'+values.purpose.trim()+'\n\n【条件】\n'+values.conditions.trim();
  required.forEach((item,theme)=>{
   const stage=section(['basics','safety','check'][theme],'テーマ '+(theme+1)+'｜'+timing[theme],item.title,'lp-study');
   item.slides.forEach((slide,i)=>{
    const card=box(stage,slide[0],slide[1]);card.id='theme-'+(theme+1)+'-slide-'+(i+1);
   });
+  box(stage,...scenes[theme]);
+  if(theme===0)callout(stage,'大切なメモ｜AIは下書き役','AIに文章の形は提案してもらえますが、学校で決まったことは学校の資料で確かめます。');
   put(stage,'h3','quiz-intro','確認問題（3問）');
   put(stage,'p','','答えを選ぶと、同じ問題の下に解説が出ます。解説を読んだら、次の問題へ進みましょう。');
   item.questions.forEach((q,i)=>{
@@ -149,9 +168,10 @@
   });
  });
  {
-   const stage=section('try','実習 1 / 3｜23〜35分',practice.title,'lp-workshop');
+   const stage=section('try','実習 1 / 3｜30〜35分',practice.title,'lp-workshop');
    put(stage,'p','', '「誰として・何を・どんな条件で」の3つで、AIへのお願いをつくろう！');
-   put(stage,'p','lp-notice','練習には架空の情報を使いましょう。実在する人の名前・成績・健康や家庭の情報、外に出せない学校の情報は入力しないでください。');
+   callout(stage,'注意｜練習には架空の情報を使う','名前を消しても、学年や出来事を組み合わせると本人が分かる場合があります。実在する人の名前、成績、健康や家庭の情報、外に出せない学校の情報は入力しません。',true);
+   box(stage,'短い指示の例','「授業参観のお知らせを書いてください。」これだけでは、誰に向けた案内か、何を含めるかが分かりません。下の例をそのまま読み、役割・目的・条件のそれぞれで何が明確になったかを見比べましょう。');
    const fields=put(stage,'div','lp-prompt-fields'), identity=[
     ['① 役割','誰として考えてほしい？','例：分かりやすい教材を作る先生'],
     ['② 目的','何をしてほしい？','つくりたいものや、達成したいことを書きます。'],
@@ -181,6 +201,7 @@
    put(stage,'pre','preview',practice.conditions);
    const b=box(stage,'回答例：授業参観のお知らせ','保護者の皆さまへ。日頃より本校の教育活動にご理解いただき、ありがとうございます。授業参観を［日時］に［場所］で実施します。お子さまの学習の様子をご覧ください。上履きと筆記用具をお持ちください。お知らせ：［学校名］');
    b.id='sample-response';
+   callout(stage,'大切なメモ｜元の条件に戻って確かめる','まず、上の回答例と元の条件を見比べます。回答にあって条件にないものはどれでしょう。分からない情報は、決めつけず［確認する内容］にします。');
    put(stage,'p','work-note',practice.check);
    const detail=put(stage,'details');put(detail,'summary','lp-text-btn','点検の答えを見る');
    put(detail,'p','','上履きと筆記用具は、例文の条件にありません。「持ち物は［確認する内容］」に直します。「お願い」も具体的に決まっていないため、確認欄にして勝手に決めないようにします。');
@@ -196,15 +217,21 @@
    put(b,'h3','','修正後の回答例：［学校名］授業参観のお知らせ');
    const list=put(b,'ul');
    for(const line of ['目的：お子さまの学習の様子をご覧いただくこと','日時：［日時］','場所：［場所］','持ち物：［確認する内容］','お願い：［確認する内容］'])put(list,'li','',line);
-   put(stage,'p','lp-notice','回答が見やすくなっても、日時・場所・持ち物などは学校で確認してから、先生が記入・配布します。');
+   callout(stage,'大切なメモ｜「上履き」は確認してから','修正前の「上履きと筆記用具」は、修正後に［確認する内容］になりました。文章が整っていても、日時・場所・持ち物は学校で確認してから、先生が記入・配布します。');
  }
  {
-   const stage=section('finish','振り返り｜45〜50分','今日のまとめ');
+   const stage=section('finish','まとめ｜45〜47分','今日のまとめ');
    box(stage,'1. 入力する前に、情報を確かめる','児童生徒の名前や成績などの個人情報、外に出せない学校の情報は入力しません。練習では架空の情報を使います。');
    box(stage,'2. 依頼は「役割・目的・条件」で伝える','例：役割は「学校のお知らせを書く先生」、目的は「授業参観のお知らせの下書きをつくる」、条件は「日時や場所は未定なので、空欄にする」です。');
    box(stage,'3. AIは下書きまで。最後に確かめるのは先生','授業参観のお知らせでは、AIが足した持ち物をそのまま配らず、学校で確認してから記入します。事実や条件に合っているかを先生が確認し、必要なら直してから使います。');
    put(stage,'h3','','次に試すこと');
    put(stage,'p','','学級通信の見出しや授業の導入案など、下書きを任せられそうな仕事を一つ考えましょう。実際に使うときは、学校が認めたサービスとアカウントを使い、架空の情報から試します。');
+ }
+ {
+   const stage=section('faq','よくある質問｜47〜50分','学校で使う前によくある質問','training-faq');
+   box(stage,'Q1. 無料のAIなら学校で使っていい？','無料かどうかでは決まりません。学校や教育委員会のルールで、使えるサービス・アカウントと、入力してよい情報を確認しましょう。この研修はアカウントなしで進められます。');
+   box(stage,'Q2. 名前を伏せれば入力していい？','名前だけ消しても、学年や出来事の組み合わせで本人が分かることがあります。練習には実際の出来事をコピーせず、初めから架空の例を使いましょう。');
+   box(stage,'Q3. AIが作ったお知らせをそのまま配っていい？','そのまま配らず、学校の資料と照らし合わせます。日時・場所・持ち物を先生が確認し、勝手に追加された内容や未確認の情報を直してから配ります。');
  }
  document.querySelector('.lp-skip').addEventListener('click',e=>{e.preventDefault();document.getElementById('learning-main').focus();});
  // A direct link with a fragment may arrive before this script inserts the target.
