@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>校内研修 | Edu AI Teachers Portal</title>
+<meta name="description" content="先生向けの60分研修。生成AIの基本、安全な指示の出し方、出力の点検と改善を順に練習します。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light;--ink:#182237;--muted:#445268;--blue:#12499a;--line:#d4dfed;--light:#eef5ff;--bg:#f7f9fc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif;line-height:1.75;overflow-wrap:anywhere}
+.wrap{width:min(100% - 2rem,54rem);margin:auto}
+header{border-bottom:1px solid var(--line);background:white}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem 1rem;padding:.7rem 0}
+header a{min-height:44px;display:inline-flex;align-items:center}
+a{color:var(--blue);text-underline-offset:.2em}
+:focus-visible{outline:3px solid #145fcb;outline-offset:3px}
+.skip{position:absolute;transform:translateY(-200%);background:white;padding:.6rem;z-index:1}.skip:focus{transform:none}
+main{padding:1.3rem 0 3rem}
+.hero{border-bottom:2px solid var(--ink);padding:0 0 1.1rem}
+.tag{color:var(--blue);font-size:.85rem;font-weight:700;letter-spacing:.08em}
+h1,h2,h3{line-height:1.35}
+h1{font-size:clamp(1.8rem,7vw,3rem);margin:.25rem 0 .65rem}
+h2{font-size:clamp(1.25rem,4vw,1.7rem);margin:0 0 .6rem}
+h3{font-size:1.05rem;margin:1rem 0 .45rem}
+p{margin:.45rem 0 .8rem}
+ nav ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));list-style:none;padding:0;gap:.45rem}
+nav a{display:block;border:1px solid var(--line);padding:.55rem .75rem;background:white;min-height:44px;font-weight:700}
+section,aside{background:white;border:1px solid var(--line);margin:1rem 0;padding:clamp(1rem,4vw,1.5rem)}
+.callout,.evidence{border-inline-start:4px solid var(--blue);background:var(--light);padding:.6rem .8rem}
+summary{color:var(--blue);cursor:pointer;font-weight:700;padding:.45rem 0;min-height:44px}
+pre{white-space:pre-wrap;font:inherit;background:var(--light);border:1px solid var(--line);padding:.75rem}
+label{display:block;margin:.4rem 0}
+textarea{display:block;width:100%;min-height:6rem;font:inherit;border:1px solid #8096af;padding:.55rem;border-radius:0}
+fieldset{border:1px solid var(--line);margin:.8rem 0;padding:.5rem .75rem}legend{font-weight:700}
+button{font:inherit;font-weight:700;color:var(--blue);background:white;border:1px solid var(--blue);padding:.45rem .8rem;min-height:44px;cursor:pointer}
+.quiz-feedback{font-weight:700}
+.quiz-feedback[data-correct="false"]{color:#8b2e1b}.quiz-feedback[data-correct="true"]{color:#14613b}
+.done{border-top:1px solid var(--line);padding-top:.5rem}
+progress{width:min(100%,20rem);display:block;accent-color:var(--blue)}
+footer{color:var(--muted)}
+@media print{header,nav,button,progress,.skip,#progress-text,.done{display:none!important}.wrap{width:100%}section,aside{break-inside:avoid}body{background:white;font-size:10pt}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header><div class="wrap"><strong>Edu AI Teachers Portal</strong><a href="../#library">資料室に戻る</a></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<p class="tag">校内研修 / 60分 / 初めての先生向け</p>
+<h1>生成AIを知って、<br>仕事で使ってみる</h1>
+<p>AIに任せることと、先生が判断することを分けます。研修のゴールは、<strong>安全な指示を書き、答えを点検して、使える下書きに直す</strong>ことです。</p>
+<p class="callout">実在の児童生徒・保護者の情報や校内の非公開資料は使いません。外部AIを試す場合は、学校・教育委員会が認めたサービスとアカウントを使ってください。使えなくても、ページ内のサンプルで最後まで進められます。</p>
+</div>
+<nav aria-label="研修の流れ"><ol>
+<li><a href="#basics">1｜基本を知る（10分）</a></li>
+<li><a href="#safety">2｜入力を判断する（10分）</a></li>
+<li><a href="#practice">3｜指示を書いて試す（20分）</a></li>
+<li><a href="#review">4｜答えを点検して直す（15分）</a></li>
+<li><a href="#next">5｜次の授業・校務へ（5分）</a></li>
+</ol></nav>
+<p id="progress-text" aria-live="polite">進み具合：0 / 5</p>
+<progress id="progress" max="5" value="0" aria-label="研修の進み具合"></progress>
+<aside aria-labelledby="facilitator">
+<h2 id="facilitator">進行役の先生へ</h2>
+<details><summary>準備と声かけを見る</summary>
+<p><strong>事前準備：</strong>このページを共有し、投影できるようにします。参加者は端末とメモ用紙を用意。AIが使えない参加者には「サンプルで進める」と伝えます。個人で最後まで取り組めます。</p>
+<p><strong>最初のひとこと：</strong>「今日はAIに正解を出させる研修ではありません。使える下書きにするために、指示の出し方と、私たちが確かめるところを練習します。」</p>
+<p><strong>進行の目安：</strong>開始0分に①、10分に②、20分に③、40分に④、55分に⑤。40分で全員が同じサンプルに合流できます。最後に、直した箇所を1つだけ聞くと、成果が見えます。提出・共有は任意です。</p>
+</details>
+</aside>
+<section id="basics" aria-labelledby="title-basics">
+<h2 id="title-basics">1｜基本を知る <small>10分</small></h2>
+<p>生成AIは、指示に応じて文章や画像などを作る道具です。案を広げる、説明を言い換える、文章を整えるのが得意です。一方、もっともらしい誤りを出すことがあります。<strong>読みやすさと正しさは別</strong>です。</p>
+<p>自分がふだん作っているものを一つ思い浮かべ、「下書きなら任せられるところ」と「自分が決めるところ」を分けてみましょう。</p>
+<fieldset data-quiz data-answer="b"><legend>確認1：AIから授業用の参考文献が出てきました。配布前に何をする？</legend>
+<label><input type="radio" name="q1" value="a"> 文章が自然なら、そのまま載せる</label>
+<label><input type="radio" name="q1" value="b"> 元の資料を開き、実在と内容を確かめる</label>
+<label><input type="radio" name="q1" value="c"> 別のAIも同意したら、そのまま載せる</label>
+<p class="quiz-feedback" aria-live="polite"></p><p hidden data-explanation>AI同士が同じ答えを出しても根拠にはなりません。元の資料を確かめ、確認できない情報は載せないのが基本です。</p>
+</fieldset>
+<p>もっと学ぶ：<a href="../#required" target="_blank" rel="noopener">ポータルの必修学習（別タブ）</a></p>
+<label class="done"><input type="checkbox" data-step="basics"> 基本を説明できる</label>
+</section>
+<section id="safety" aria-labelledby="title-safety">
+<h2 id="title-safety">2｜入力を判断する <small>10分</small></h2>
+<p>送信する前に、<strong>①利用を認められた環境か、②個人・非公開の情報がないか、③原資料を入力する権利があるか</strong>を確認します。名前を消しても、学年や出来事の組み合わせで本人が分かることがあります。</p>
+<p>研修では架空の題材を使います。学校の運用や使用条件が分からないときは、実際の業務データを入れず、担当者に確認しましょう。児童生徒に直接使わせるときは、教員の利用とは別に、発達段階、年齢条件、必要な同意も確認します。</p>
+<fieldset data-quiz data-answer="c"><legend>確認2：学習相談への返信文を練習したい。どの入力が適切？</legend>
+<label><input type="radio" name="q2" value="a"> 名前だけ消した実際の面談メモ</label>
+<label><input type="radio" name="q2" value="b"> 実際の児童の写真と、相談の簡単な説明</label>
+<label><input type="radio" name="q2" value="c"> 実在の人や記録を含まない、架空の相談例</label>
+<p class="quiz-feedback" aria-live="polite"></p><p hidden data-explanation>練習なら、実在の人が関わらない設定で目的を達成できます。</p>
+</fieldset>
+<label class="done"><input type="checkbox" data-step="safety"> 入力前の確認ができる</label>
+</section>
+<section id="practice" aria-labelledby="title-practice">
+<h2 id="title-practice">3｜指示を書いて試す <small>20分</small></h2>
+<p>最初に入れるのは、<strong>目的・読み手・使ってよい材料・出力の形</strong>。不足する事実を想像で足さないように頼みます。</p>
+<p>共通課題は「架空の読書週間のお知らせ」。材料は次の3つだけです。</p>
+<ul class="evidence">
+<li>対象は中学1年生。</li>
+<li>実施は次の月曜から金曜までの朝の10分間。</li>
+<li>持ち物は、自分が読みたい本1冊。</li>
+</ul>
+<ol>
+<li>まず自分で指示を1つ書きます。</li>
+<li>許可されたAIがあれば試します。なければ、④のサンプルを使います。</li>
+<li>出力を読んで、指示に足したい条件を1つ見つけます。</li>
+</ol>
+<label for="draft"><strong>自分の指示メモ（任意）</strong></label>
+<textarea id="draft" placeholder="目的、読み手、材料、出力の形を書いてみる"></textarea>
+<p><small>この欄は送信せず、保存もしません。残したいときはご自身のメモにコピーしてください。</small></p>
+<details><summary>指示の例を見る</summary>
+<pre id="sample-prompt">中学1年生向けに、架空の読書週間のお知らせを書いてください。
+使える情報：次の月曜から金曜まで、朝の10分間。持ち物は自分が読みたい本1冊。
+見出しを1つ、本文を短い3文で。対象・期間・持ち物を落とさないでください。
+書いていない日時、場所、決まりは推測して足さないでください。</pre>
+<button type="button" data-copy="sample-prompt">指示の例をコピー</button>
+</details>
+<p>授業の題材に替えるなら「中1英語で、一般動詞の復習問題を2問。答えと短い解説付き」なども可。実在の生徒情報や教材の原文を入れず、問題と答えは自分で解いて確認しましょう。</p>
+<label class="done"><input type="checkbox" data-step="practice"> 条件を入れた指示を1つ書けた</label>
+</section>
+<section id="review" aria-labelledby="title-review">
+<h2 id="title-review">4｜答えを点検して直す <small>15分</small></h2>
+<p>出力は、<strong>事実 → 指示どおりか → 読み手に伝わるか</strong>の順で点検します。必要なら追加指示を出し、直ったかを確認します。実際に使う前に、先生が最終確認します。</p>
+<details><summary>点検用の出力サンプルを開く</summary><p class="evidence"><strong>朝の読書週間のお知らせ</strong><br>中学1年生のみなさん、次の月曜から金曜まで朝の10分間、本を読みます。会場は図書室です。読みたい本と読書記録カードを持ってきてください。</p><p>これは研修用に誤りを含めたサンプルです。根拠のない追加を2つ見つけましょう。</p></details>
+<fieldset data-quiz data-answer="b"><legend>確認3：サンプルのうち、元の条件にないものは？</legend>
+<label><input type="radio" name="q3" value="a"> 中学1年生、朝の10分間</label>
+<label><input type="radio" name="q3" value="b"> 会場は図書室、読書記録カードを持参</label>
+<label><input type="radio" name="q3" value="c"> 次の月曜から金曜、読みたい本</label>
+<p class="quiz-feedback" aria-live="polite"></p><p hidden data-explanation>図書室と記録カードは材料にありません。追加指示で削り、残った情報をもう一度元の条件と照らし合わせます。</p>
+</fieldset>
+<details><summary>直し方と修正例を見る</summary>
+<p><strong>追加指示：</strong>「図書室と記録カードは確認できないので削除。中学1年生が、自分で選んだ本を1冊持ってくることが伝わるようにしてください。」</p>
+<p class="evidence"><strong>朝の読書週間</strong><br>中学1年生のみなさんへ。次の月曜から金曜まで、朝の10分間に本を読みます。自分が読みたい本を1冊持ってきてください。</p>
+<p>実際のお知らせなら「次の月曜」を確認済みの日付に置き換えたいところです。日付はAIに推測させず、学校の予定表で確認して先生が入れます。</p>
+</details>
+<label class="done"><input type="checkbox" data-step="review"> 根拠のない記述を見つけて直せた</label>
+</section>
+<section id="next" aria-labelledby="title-next">
+<h2 id="title-next">5｜次の授業・校務へ <small>5分</small></h2>
+<p>明日試す仕事を一つだけ決めます。おすすめは「授業の導入案」か「情報を含まない案内文のたたき台」。</p>
+<pre id="reflection">【研修の振り返り】
+次に試す仕事：
+AIに任せる下書き：
+入力しない情報：
+先生が最後に確認すること：</pre>
+<button type="button" data-copy="reflection">振り返りのひな型をコピー</button>
+<p>ゴールの目安：<strong>入力してよいか説明できる／条件のある指示を書ける／元の資料と比べて出力を直せる</strong>。できなかったところは該当ステップに戻り、別の題材で再挑戦します。</p>
+<label class="done"><input type="checkbox" data-step="next"> 次に試す仕事と確認方法を決めた</label>
+</section>
+<noscript><p>JavaScriptを有効にすると採点と進み具合の記録を使えます。本文とサンプルだけでも研修できます。</p></noscript>
+<footer>
+<p>参考：<a href="https://www.mext.go.jp/a_menu/other/mext_02412.html">文部科学省「生成AIの利用について」</a>。練習問題・進行はこのサイトの研修用です。</p>
+<p id="storage-note">研修のチェックだけをこのブラウザに記録します。メモやクイズの回答は保存しません。</p>
+<button id="clear" type="button">研修のチェックを消す</button>
+<p id="status" role="status"></p>
+<p><a href="../#library">資料室に戻る</a></p>
+</footer>
+</main>
+<script>
+(() => {
+ const key = "edu-ai-teachers-portal:training:checks:v1";
+ const steps = [...document.querySelectorAll("[data-step]")];
+ const status = document.querySelector("#status");
+ const announce = (text, near) => {
+   if (!near) {status.textContent=text;return;}
+   let note=near.nextElementSibling;
+   if (!note?.matches("[data-copy-status]")) {
+     note=document.createElement("span");note.dataset.copyStatus="";note.setAttribute("role","status");
+     near.insertAdjacentElement("afterend",note);
+   }
+   note.textContent=" "+text;
+ };
+ let canStore = true;
+ try {
+   const saved = JSON.parse(localStorage.getItem(key) || "[]");
+   if (Array.isArray(saved)) steps.forEach(s => {s.checked = saved.includes(s.dataset.step);});
+ } catch (_) {canStore = false;}
+ const warn = () => {document.querySelector("#storage-note").textContent="このブラウザでは進み具合を保存できません。ページを閉じるとチェックは消えます。メモや回答は送信されません。";};
+ function update(save=false) {
+   const checked = steps.filter(s=>s.checked).map(s=>s.dataset.step);
+   document.querySelector("#progress").value=checked.length;
+   document.querySelector("#progress-text").textContent="進み具合："+checked.length+" / "+steps.length;
+   if(save&&canStore) try {localStorage.setItem(key,JSON.stringify(checked));} catch (_) {canStore=false;warn();}
+ }
+ if(!canStore) warn(); update();
+ steps.forEach(s=>s.addEventListener("change",()=>update(true)));
+ document.querySelector("#clear").addEventListener("click",()=>{
+   steps.forEach(s=>{s.checked=false;});
+   if(canStore) try {localStorage.removeItem(key);} catch (_) {canStore=false;warn();}
+   update(); announce("研修のチェックを消しました。");
+ });
+ document.querySelectorAll("[data-quiz]").forEach(group=>group.addEventListener("change",e=>{
+   if(!e.target.matches("input[type=radio]")) return;
+   const correct=e.target.value===group.dataset.answer;
+   const feedback=group.querySelector(".quiz-feedback");
+   feedback.dataset.correct=String(correct);
+   feedback.textContent=correct?"正解。"+group.querySelector("[data-explanation]").textContent:"もう一度。AIの答えではなく、元の情報を基準に考えてみましょう。";
+ }));
+ document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+   const text=document.getElementById(button.dataset.copy).textContent;
+   try{await navigator.clipboard.writeText(text);announce("コピーしました。",button);}
+   catch(_){announce("自動でコピーできませんでした。上の文章を選択してコピーしてください。",button);}
+ }));
+})();
+</script>
+</body>
+</html>

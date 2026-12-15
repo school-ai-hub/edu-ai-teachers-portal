@@ -46,14 +46,14 @@
       }
     </style>
   <style>
-      #mext-digital-textbook {
+      #portal-training-card, #mext-digital-textbook {
         margin-block-start: 1rem;
         padding: clamp(1rem, 3vw, 1.5rem);
         border: 1px solid #dbe2ea;
         border-radius: .75rem;
         background: #fff;
       }
-      #mext-digital-textbook h2, #mext-digital-textbook h3 {
+      #portal-training-card h2, #mext-digital-textbook h2, #mext-digital-textbook h3 {
         margin-block: 0 .5rem;
         font-weight: 700;
       }
@@ -62,12 +62,17 @@
         padding-inline-start: 1.5rem;
         margin-block: .75rem;
       }
-      #mext-digital-textbook a { text-decoration: underline; }
+      #portal-training-card a, #mext-digital-textbook a { text-decoration: underline; }
 </style>
 </head>
   <body>
     <div id="root"></div>
   <template id="mext-resources-template">
+      <section id="portal-training-card" aria-labelledby="portal-training-title">
+        <h2 id="portal-training-title">校内研修（60分）</h2>
+        <p>先生向けの入門研修。生成AIの基本から、指示の書き方・答えの確かめ方まで順に練習します。進行役の手引き付き。AIにログインできない場合もサンプルで進められます。</p>
+        <p><a href="./training/">研修ページを開く</a></p>
+      </section>
       <section id="mext-digital-textbook" aria-labelledby="mext-resources-title">
         <h2 id="mext-resources-title">文部科学省関連資料</h2>
         <article>
@@ -102,6 +107,7 @@
           if (!resource) officialResources.after(mextTemplate.content.cloneNode(true));
         } else {
           resource?.remove();
+          portal.querySelector("#portal-training-card")?.remove();
         }
       };
 
