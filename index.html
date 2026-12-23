@@ -26,6 +26,14 @@
     <link rel="stylesheet" crossorigin href="./assets/index-D-wr-Fj2.css">
     <link rel="stylesheet" crossorigin href="./assets/index-DdPdTgU-.css">
     <style>
+      /* Keep the long introduction headline on one line at phone widths. */
+      #learning-main > .lp-panel:has(> .lp-eyebrow + h1 + p + h2 + ol) {
+        container-type: inline-size;
+      }
+      #learning-main > .lp-panel:has(> .lp-eyebrow + h1 + p + h2 + ol) > h1 {
+        white-space: nowrap;
+        font-size: min(clamp(38px, 5.8vw, 84px), 6.5cqi);
+      }
       #qa .section-title {
         display: grid;
         grid-template-columns: 1fr auto;
